@@ -119,12 +119,17 @@ class MovieCard extends StatelessWidget {
                             Text(rating, style: const TextStyle(fontSize: 13)),
                           ],
                         ),
-                        const Spacer(),
-                        Text(
-                          movie.overview ?? '',
-                          maxLines: 2,
-                          overflow: TextOverflow.ellipsis,
-                          style: TextStyle(color: Colors.grey.shade600, fontSize: 12),
+                        const SizedBox(
+                          height: 10,
+                        ),
+
+                        Expanded(
+                          child: Text(
+                            movie.overview ?? '',
+                            maxLines: 2,
+                            overflow: TextOverflow.ellipsis,
+                            style: TextStyle(color: Colors.grey.shade600, fontSize: 12),
+                          ),
                         ),
                       ],
                     ),

@@ -20,13 +20,14 @@ class HomeView extends GetView<HomeController> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
+        backgroundColor: Colors.amber,
         title: const Text(
           'Movie Discovery',
           style: TextStyle(fontWeight: FontWeight.bold),
         ),
         centerTitle: false,
         bottom: PreferredSize(
-          preferredSize: const Size.fromHeight(56), // height of the search row
+          preferredSize: const Size.fromHeight(56),
           child: Padding(
             padding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
             child: Obx(() {
@@ -72,7 +73,6 @@ class HomeView extends GetView<HomeController> {
               builder: (context, cons) {
                 final isTablet = cons.maxWidth >= 600;
                 if (!isTablet) {
-                  // List for phones
                   return ListView.builder(
                     controller: controller.scrollCtrl,
                     padding: const EdgeInsets.all(8),
@@ -96,7 +96,6 @@ class HomeView extends GetView<HomeController> {
                     },
                   );
                 } else {
-                  // Grid for tablets/wide
                   final columns = cons.maxWidth >= 900 ? 3 : 2;
                   return GridView.builder(
                     controller: controller.scrollCtrl,
